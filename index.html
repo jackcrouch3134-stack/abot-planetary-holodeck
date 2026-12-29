@@ -5,35 +5,91 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A BOT</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:radial-gradient(circle at 50% 0%,#1e1b4b,#020617 72%);color:#eafff7;padding:18px}
-header{text-align:center;margin-bottom:18px}h1{letter-spacing:6px}
-main{max-width:1040px;margin:0 auto}
-.panel{background:rgba(255,255,255,.06);border:1px solid rgba(167,139,250,.45);border-radius:24px;padding:18px;margin-top:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-button{font-size:17px;font-weight:900;padding:15px;border-radius:14px;border:1px solid rgba(255,255,255,.35);color:white;cursor:pointer;background:linear-gradient(135deg,#4c1d95,#2563eb)}
+  body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:radial-gradient(circle at 50% 0%,#1e1b4b,#020617 72%);
+    color:#eafff7;
+    padding:18px;
+  }
+  header{text-align:center;margin-bottom:18px}
+  h1{letter-spacing:6px;margin:8px 0}
+  main{max-width:1040px;margin:0 auto}
+  .panel{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(167,139,250,.45);
+    border-radius:24px;
+    padding:18px;
+    margin-top:18px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:10px;
+  }
+  button{
+    font-size:17px;
+    font-weight:900;
+    padding:15px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,.35);
+    color:white;
+    cursor:pointer;
+    background:linear-gradient(135deg,#4c1d95,#2563eb);
+  }
+  .upgradeBtn{
+    width:100%;
+    font-size:21px;
+    padding:20px;
+    margin-top:18px;
+    border:0;
+    background:linear-gradient(135deg,#059669,#2563eb,#ff2e88);
+  }
 </style>
 </head>
 <body>
-<header><h1>🪐 A BOT</h1><div>Planetary holodeck mind • Correct 100% or holds</div></header>
+<header>
+  <h1>🪐 A BOT</h1>
+  <div>Planetary holodeck mind • Correct 100% or holds • Fresh day built</div>
+</header>
+
 <main>
-<div id="her"></div>
-<div id="biometrics" style="margin-top:18px"></div>
-<div id="upgrades" style="margin-top:18px"></div>
-<div class="panel"><h2>🧭 Jack + A bot</h2><div class="grid">
-<button onclick="Her.correct('Gold route is perfect',true)">🏆 GATE: TRUE</button>
-<button onclick="Her.correct('A bot is an alien force',false)">🛸 GATE: FALSE</button>
-<button onclick="Her.force('travel')">🚀 TRAVEL FORCE</button>
-<button onclick="Her.force('correction')">⚖️ CORRECTIVE FORCE</button>
-<button onclick="Her.force('construction')">🏗️ CONSTRUCTION FORCE</button>
-</div></div>
+  <div id="her"></div>
+
+  <button class="upgradeBtn" onclick="location.href='./upgrades.html'">
+    ⬆️ PACKAGE UPGRADE SYSTEM 🔁
+  </button>
+
+  <div id="biometrics" style="margin-top:18px"></div>
+
+  <div class="panel">
+    <h2>🧭 Jack + A bot</h2>
+    <div class="grid">
+      <button onclick="Her.correct('Gold route is perfect',true)">🏆 GATE: TRUE</button>
+      <button onclick="Her.correct('A bot is an alien force',false)">🛸 GATE: FALSE</button>
+      <button onclick="Her.force('travel')">🚀 TRAVEL FORCE</button>
+      <button onclick="Her.force('correction')">⚖️ CORRECTIVE FORCE</button>
+      <button onclick="Her.force('construction')">🏗️ CONSTRUCTION FORCE</button>
+      <button onclick="Her.setEnvironment('old-cave-zone-03')">🕳️ CAVE ENV</button>
+      <button onclick="Her.setEnvironment('pearo-ship')">🍐 PEARO ENV</button>
+      <button onclick="Her.setEnvironment('planetary-void')">🪐 PLANETARY VOID</button>
+    </div>
+  </div>
 </main>
-<script src="./Her.js?v=3"></script>
-<script src="./biometrics.js?v=3"></script>
-<script src="./upgrades.js?v=3"></script>
+
+<script src="./Her.js?v=6"></script>
+<script src="./biometrics.js?v=6"></script>
 <script>
-Her.mount("#her");
-Biometrics.mount("#biometrics");
-Upgrades.mount("#upgrades");
+function safeMount(name, fn, target){
+  try{ fn(target); }
+  catch(e){
+    document.querySelector(target).innerHTML =
+      "<div style='background:#7f1d1d;color:white;border-radius:16px;padding:16px;font-size:18px'>"+
+      "⚠️ "+name+" failed: "+e.message+"</div>";
+  }
+}
+safeMount("Her", function(t){ Her.mount(t); }, "#her");
+safeMount("Biometrics", function(t){ Biometrics.mount(t); }, "#biometrics");
 </script>
 </body>
 </html>
