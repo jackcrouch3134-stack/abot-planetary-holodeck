@@ -50,6 +50,8 @@
 
   <div id="biometrics" style="margin-top:18px"></div>
 
+  <div id="upgrades" style="margin-top:18px"></div>
+
   <div class="panel">
     <h2>🧭 Jack + A bot</h2>
     <div class="grid">
@@ -65,11 +67,12 @@
   </div>
 </main>
 
-<script src="./Her.js"></script>
-<script src="./biometrics.js"></script>
+<script src="./upgrades.js"></script>
 <script>
-  Her.mount("#her");
-  Biometrics.mount("#biometrics");
+  Upgrades.mount("#upgrades");
+  setTimeout(function(){
+    Upgrades.installAll();
+  }, 600);
 </script>
 </body>
 </html>
