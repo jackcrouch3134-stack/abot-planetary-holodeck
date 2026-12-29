@@ -5,17 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A BOT - Package Upgrade System</title>
 <style>
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:radial-gradient(circle at 50% 0%,#14532d,#020617 72%);
-  color:#eafff7;
-  padding:18px;
-}
+body{margin:0;font-family:Arial,sans-serif;background:radial-gradient(circle at 50% 0%,#4c1d95,#020617 72%);color:#eafff7;padding:18px}
 main{max-width:1040px;margin:0 auto}
 a{color:#6ee7b7;font-weight:900;font-size:18px}
 h1{text-align:center;letter-spacing:4px}
 .sub{text-align:center;font-size:18px;margin-bottom:18px}
+button{font-size:17px;font-weight:900;padding:15px;border-radius:14px;border:0;color:white;cursor:pointer;background:linear-gradient(135deg,#059669,#2563eb,#ff2e88)}
 </style>
 </head>
 <body>
@@ -23,36 +18,42 @@ h1{text-align:center;letter-spacing:4px}
 <p><a href="./index.html">⬅️ Back to A BOT</a></p>
 <h1>⬆️ PACKAGE UPGRADE SYSTEM</h1>
 <div class="sub">Reach goals, achieve, reach goals, evolve.<br>Correct 100% or A bot holds.</div>
-
 <div id="her"></div>
+<div id="themes" style="margin-top:18px"></div>
 <div id="goalspace" style="margin-top:18px"></div>
+<div id="storage" style="margin-top:18px"></div>
+<div id="commit" style="margin-top:18px"></div>
 <div id="upgrades" style="margin-top:18px"></div>
 <div id="listmaker" style="margin-top:18px"></div>
 <div id="supergenius" style="margin-top:18px"></div>
 <div id="biometrics" style="margin-top:18px"></div>
 </main>
-
-<script src="./Her.js?v=9"></script>
-<script src="./goalspace.js?v=9"></script>
-<script src="./upgrades.js?v=9"></script>
-<script src="./listmaker.js?v=9"></script>
-<script src="./supergenius.js?v=9"></script>
-<script src="./biometrics.js?v=9"></script>
+<script src="./Her.js?v=10"></script>
+<script src="./themes.js?v=10"></script>
+<script src="./goalspace.js?v=10"></script>
+<script src="./storage.js?v=10"></script>
+<script src="./commit.js?v=10"></script>
+<script src="./upgrades.js?v=10"></script>
+<script src="./listmaker.js?v=10"></script>
+<script src="./supergenius.js?v=10"></script>
+<script src="./biometrics.js?v=10"></script>
 <script>
-function safeMount(name, fn, target){
-  try{ fn(target); }
+function safeMount(name,fn,target){
+  try{fn(target);}
   catch(e){
-    document.querySelector(target).innerHTML =
-      "<div style='background:#7f1d1d;color:white;border-radius:16px;padding:16px;font-size:18px'>"+
-      "⚠️ "+name+" failed: "+e.message+"</div>";
+    document.querySelector(target).innerHTML=
+    "<div style='background:#7f1d1d;color:white;border-radius:16px;padding:16px;font-size:18px'>⚠️ "+name+" failed: "+e.message+"</div>";
   }
 }
-safeMount("Her", function(t){ Her.mount(t); }, "#her");
-safeMount("Goalspace", function(t){ Goalspace.mount(t); }, "#goalspace");
-safeMount("Upgrades", function(t){ Upgrades.mount(t); }, "#upgrades");
-safeMount("Listmaker", function(t){ Listmaker.mount(t); }, "#listmaker");
-safeMount("Supergenius", function(t){ Supergenius.mount(t); }, "#supergenius");
-safeMount("Biometrics", function(t){ Biometrics.mount(t); }, "#biometrics");
+safeMount("Her",function(t){Her.mount(t);},"#her");
+safeMount("Themes",function(t){Themes.mount(t);},"#themes");
+safeMount("Goalspace",function(t){Goalspace.mount(t);},"#goalspace");
+safeMount("StorageVault",function(t){StorageVault.mount(t);},"#storage");
+safeMount("CommitEngine",function(t){CommitEngine.mount(t);},"#commit");
+safeMount("Upgrades",function(t){Upgrades.mount(t);},"#upgrades");
+safeMount("Listmaker",function(t){Listmaker.mount(t);},"#listmaker");
+safeMount("Supergenius",function(t){Supergenius.mount(t);},"#supergenius");
+safeMount("Biometrics",function(t){Biometrics.mount(t);},"#biometrics");
 </script>
 </body>
 </html>
