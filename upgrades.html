@@ -14,21 +14,24 @@ a{color:#6ee7b7;font-weight:900;font-size:18px}
 <main>
 <p><a href="./index.html">⬅️ Back to A BOT</a></p>
 <div id="her"></div>
-<div id="biometrics" style="margin-top:18px"></div>
 <div id="upgrades" style="margin-top:18px"></div>
+<div id="listmaker" style="margin-top:18px"></div>
+<div id="biometrics" style="margin-top:18px"></div>
 </main>
-<script src="./Her.js?v=5"></script>
-<script src="./biometrics.js?v=5"></script>
-<script src="./upgrades.js?v=5"></script>
+<script src="./Her.js?v=7"></script>
+<script src="./upgrades.js?v=7"></script>
+<script src="./listmaker.js?v=7"></script>
+<script src="./biometrics.js?v=7"></script>
 <script>
 function safeMount(name,fn,target){
   try{fn(target);}
   catch(e){document.querySelector(target).innerHTML=
-    "<div style='background:#7f1d1d;color:white;border-radius:16px;padding:16px'>⚠️ "+name+" failed: "+e.message+"</div>";}
+    "<div style='background:#7f1d1d;color:white;border-radius:16px;padding:16px;font-size:18px'>⚠️ "+name+" failed: "+e.message+"</div>";}
 }
 safeMount("Her",function(t){Her.mount(t);},"#her");
-safeMount("Biometrics",function(t){Biometrics.mount(t);},"#biometrics");
 safeMount("Upgrades",function(t){Upgrades.mount(t);},"#upgrades");
+safeMount("Listmaker",function(t){Listmaker.mount(t);},"#listmaker");
+safeMount("Biometrics",function(t){Biometrics.mount(t);},"#biometrics");
 </script>
 </body>
 </html>
