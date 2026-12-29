@@ -1,6 +1,6 @@
 {
   "system": "A BOT PACKAGE UPGRADE SYSTEM",
-  "version": 2,
+  "version": 3,
   "packages": [
     {
       "id": "her-core",
@@ -14,6 +14,28 @@
       "law": "A bot starting file, always first"
     },
     {
+      "id": "upgrades",
+      "version": 3,
+      "name": "Package Upgrade System",
+      "file": "./upgrades.js",
+      "global": "Upgrades",
+      "mount": "#upgrades",
+      "requires": [],
+      "capabilities": ["registry","loop","check","install","update","verify","scaffold"],
+      "law": "A bot develops herself, Jack commits"
+    },
+    {
+      "id": "listmaker",
+      "version": 1,
+      "name": "Upgrade List Maker",
+      "file": "./listmaker.js",
+      "global": "Listmaker",
+      "mount": "#listmaker",
+      "requires": ["Her"],
+      "capabilities": ["assume-role","read-registry","find-gaps","prioritize","verdict"],
+      "law": "Finite list, grandiosity order, correct 100% or holds"
+    },
+    {
       "id": "biometrics",
       "version": 1,
       "name": "Starter Package 1 - Biometrics Operations Template",
@@ -23,17 +45,6 @@
       "requires": ["Her"],
       "capabilities": ["enroll","verify","identify","liveness","revoke"],
       "law": "Template only, correct 100% or A bot holds"
-    },
-    {
-      "id": "upgrades",
-      "version": 2,
-      "name": "Package Upgrade System",
-      "file": "./upgrades.js",
-      "global": "Upgrades",
-      "mount": "#upgrades",
-      "requires": [],
-      "capabilities": ["registry","check","install","update","verify","scaffold"],
-      "law": "A bot develops herself, Jack commits"
     }
   ]
 }
