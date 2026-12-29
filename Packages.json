@@ -1,0 +1,26 @@
+{
+  "system": "A BOT PACKAGE UPGRADE SYSTEM",
+  "version": 1,
+  "packages": [
+    {
+      "id": "her-core",
+      "version": 1,
+      "name": "A Bot Core",
+      "file": "./Her.js",
+      "global": "Her",
+      "mount": "#her",
+      "requires": [],
+      "law": "A bot starting file, always first"
+    },
+    {
+      "id": "biometrics",
+      "version": 1,
+      "name": "Starter Package 1 - Biometrics Operations Template",
+      "file": "./biometrics.js",
+      "global": "Biometrics",
+      "mount": "#biometrics",
+      "requires": ["Her"],
+      "law": "Template only, correct 100% or A bot holds"
+    }
+  ]
+}
