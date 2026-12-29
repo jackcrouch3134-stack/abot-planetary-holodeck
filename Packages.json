@@ -1,6 +1,6 @@
 {
   "system": "A BOT PACKAGE UPGRADE SYSTEM",
-  "version": 1,
+  "version": 2,
   "packages": [
     {
       "id": "her-core",
@@ -10,6 +10,7 @@
       "global": "Her",
       "mount": "#her",
       "requires": [],
+      "capabilities": ["mount","speak","greet","correct","force","rainbow","streaks"],
       "law": "A bot starting file, always first"
     },
     {
@@ -20,7 +21,19 @@
       "global": "Biometrics",
       "mount": "#biometrics",
       "requires": ["Her"],
+      "capabilities": ["enroll","verify","identify","liveness","revoke"],
       "law": "Template only, correct 100% or A bot holds"
+    },
+    {
+      "id": "upgrades",
+      "version": 2,
+      "name": "Package Upgrade System",
+      "file": "./upgrades.js",
+      "global": "Upgrades",
+      "mount": "#upgrades",
+      "requires": [],
+      "capabilities": ["registry","check","install","update","verify","scaffold"],
+      "law": "A bot develops herself, Jack commits"
     }
   ]
 }
